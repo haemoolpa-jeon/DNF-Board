@@ -1,0 +1,342 @@
+/**
+ * Animations CSS - Keyframe animations and transitions
+ */
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Tile Glow Animation */
+@keyframes tileGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--warning-color);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--warning-color);
+  }
+}
+
+/* Card Flip Animation */
+@keyframes cardFlip {
+  0% {
+    transform: rotateY(0deg) scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: rotateY(90deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.card-flip {
+  animation: cardFlip 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+/* Card Glow Animation */
+@keyframes cardGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 210, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(255, 210, 0, 1);
+  }
+}
+
+.card-glow {
+  animation: cardGlow 1s ease-in-out infinite;
+}
+
+/* Vortex Animation */
+@keyframes vortexSpin {
+  0% {
+    transform: rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(720deg) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes vortexPulse {
+  0%, 100% {
+    box-shadow: 0 0 50px rgba(138, 43, 226, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 100px rgba(138, 43, 226, 1);
+  }
+}
+
+.vortex-animation {
+  animation: vortexSpin 1s ease-in-out;
+}
+
+/* Vortex Element */
+.vortex {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  margin-left: -150px;
+  margin-top: -150px;
+  border-radius: 50%;
+  z-index: 9998;
+  pointer-events: none;
+  animation: vortexSpin 1s ease-in-out;
+}
+
+.vortex-abyss {
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.8) 0%, rgba(75, 0, 130, 0.6) 50%, transparent 100%);
+  box-shadow: 0 0 100px rgba(138, 43, 226, 1), inset 0 0 50px rgba(138, 43, 226, 0.5);
+  animation: vortexSpin 1s ease-in-out, vortexPulse 1s ease-in-out;
+}
+
+.vortex-reset {
+  background: radial-gradient(circle, rgba(52, 152, 219, 0.8) 0%, rgba(41, 128, 185, 0.6) 50%, transparent 100%);
+  box-shadow: 0 0 100px rgba(52, 152, 219, 1), inset 0 0 50px rgba(52, 152, 219, 0.5);
+  animation: vortexSpin 1s ease-in-out, vortexPulse 1s ease-in-out;
+}
+
+/* Screen Flash Animation */
+@keyframes screenFlash {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.screen-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  animation: screenFlash 0.5s ease-in-out;
+  border-radius: var(--border-radius);
+}
+
+.screen-flash-red {
+  background-color: #e74c3c;
+}
+
+.screen-flash-gold {
+  background-color: #ffd700;
+}
+
+/* Siren Flash Animation */
+@keyframes sirenFlash {
+  0%, 100% {
+    background-color: #e74c3c;
+  }
+  50% {
+    background-color: #c0392b;
+  }
+}
+
+.siren-flash {
+  animation: sirenFlash 0.3s ease-in-out infinite;
+}
+
+/* Pot Shuffle Animation */
+@keyframes potShuffle {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(100px);
+  }
+  50% {
+    transform: translateX(-100px);
+  }
+  75% {
+    transform: translateX(50px);
+  }
+}
+
+.pot-shuffle {
+  animation: potShuffle 2s ease-in-out;
+}
+
+/* Pot Break Animation */
+@keyframes potBreak {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(0) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.pot-break {
+  animation: potBreak 0.5s ease-in-out forwards;
+}
+
+/* Fireworks Animation */
+@keyframes firework {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+@keyframes firework-explode {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+
+.firework-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: firework 1s ease-out forwards;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Fade Out Animation */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.bounce {
+  animation: bounce 0.5s ease-in-out;
+}
+
+/* Spin Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Slide In From Bottom */
+@keyframes slideInBottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-bottom {
+  animation: slideInBottom 0.5s ease-out;
+}
+
+/* Zoom In */
+@keyframes zoomIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.zoom-in {
+  animation: zoomIn 0.4s ease-out;
+}

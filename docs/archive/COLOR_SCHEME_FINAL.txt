@@ -1,0 +1,196 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    FINAL COLOR SCHEME & SPEECH BUBBLES                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+TILE TYPES (6 Types):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 미션 (MISSION)
+   ┌─────────────┐
+   │     ⭕      │  ← Green bubble with ?
+   │    ( ? )    │
+   ├─────────────┤
+   │     ❓      │  Border: #60D043 (Green)
+   │   미션 칸    │  Positions: 2, 5, 11, 14, 17, 20
+   └─────────────┘  Speech Bubble: YES (Green ?)
+
+2. 황금카드 (GOLDEN)
+   ┌─────────────┐
+   │             │  ← NO bubble
+   ├─────────────┤
+   │     ✨      │  Border: #FDF251 (Yellow)
+   │  황금카드    │  Positions: 3, 9, 15, 21
+   └─────────────┘  Speech Bubble: NO
+
+3. 벌칙 (PENALTY)
+   ┌─────────────┐
+   │     ⭕      │  ← Red bubble with !
+   │    ( ! )    │
+   ├─────────────┤
+   │     💀      │  Border: #EA3323 (Red)
+   │   벌칙 칸    │  Positions: 4, 10, 16, 22
+   └─────────────┘  Speech Bubble: YES (Red !)
+
+4. 이동 (MOVE)
+   ┌─────────────┐
+   │             │  ← NO bubble
+   ├─────────────┤
+   │     ➡️      │  Border: #FFFFFF (White)
+   │   이동 칸    │  Positions: 7, 13, 19, 23
+   └─────────────┘  Speech Bubble: NO
+
+5. 특수 (SPECIAL)
+   ┌─────────────┐
+   │             │  ← NO bubble
+   ├─────────────┤
+   │  🏺🌀⏪🍀   │  Border: #2C03F5 (Blue)
+   │   특수 칸    │  Positions: 0, 6, 12, 18
+   └─────────────┘  Speech Bubble: NO
+
+6. 몬스터 (STANDARD)
+   ┌─────────────┐
+   │             │  ← NO bubble
+   ├─────────────┤
+   │     👹      │  Border: #764ba2 (Purple)
+   │   몬스터     │  Positions: 1, 8
+   └─────────────┘  Speech Bubble: NO
+
+
+SPECIAL CARDS ROW (Top of Board):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    ⭕                      ⭕
+   ( ? )                  ( ! )
+┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
+│  미션  │ │황금카드│ │  벌칙  │ │  이동  │ │  특수  │
+│   칸   │ │   칸   │ │   칸   │ │   칸   │ │   칸   │
+└────────┘ └────────┘ └────────┘ └────────┘ └────────┘
+  Green      Yellow      Red       White      Blue
+  #60D043    #FDF251    #EA3323   #FFFFFF    #2C03F5
+  Bubble ?   No bubble  Bubble !  No bubble  No bubble
+
+
+BOARD LAYOUT WITH COLORS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Top Row (Positions 0-6):
+┌──────┬──────┬──────┬──────┬──────┬──────┬──────┐
+│  0   │  1   │  2   │  3   │  4   │  5   │  6   │
+│ 특수 │ 미션 │ 미션 │ 황금 │ 벌칙 │ 미션 │ 특수 │
+│ Blue │Green │Green │Yellow│ Red  │Green │ Blue │
+│  🏺  │  ❓  │  ❓  │  ✨  │  💀  │  ❓  │  🌀  │
+│      │  ?   │  ?   │      │  !   │  ?   │      │
+└──────┴──────┴──────┴──────┴──────┴──────┴──────┘
+
+Right Column (Positions 7-11):
+│  7   │
+│ 이동 │
+│White │
+│  ➡️  │
+├──────┤
+│  8   │
+│ 미션 │
+│Green │
+│  ❓  │
+│  ?   │
+├──────┤
+│  9   │
+│ 황금 │
+│Yellow│
+│  ✨  │
+├──────┤
+│  10  │
+│ 벌칙 │
+│ Red  │
+│  💀  │
+│  !   │
+├──────┤
+│  11  │
+│ 미션 │
+│Green │
+│  ❓  │
+│  ?   │
+
+Bottom Row (Positions 12-18):
+┌──────┬──────┬──────┬──────┬──────┬──────┬──────┐
+│  18  │  17  │  16  │  15  │  14  │  13  │  12  │
+│ 특수 │ 미션 │ 벌칙 │ 황금 │ 미션 │ 이동 │ 특수 │
+│ Blue │Green │ Red  │Yellow│Green │White │ Blue │
+│  🍀  │  ❓  │  💀  │  ✨  │  ❓  │  ➡️  │  ⏪  │
+│      │  ?   │  !   │      │  ?   │      │      │
+└──────┴──────┴──────┴──────┴──────┴──────┴──────┘
+
+Left Column (Positions 19-23):
+│  19  │
+│ 이동 │
+│White │
+│  ➡️  │
+├──────┤
+│  20  │
+│ 미션 │
+│Green │
+│  ❓  │
+│  ?   │
+├──────┤
+│  21  │
+│ 황금 │
+│Yellow│
+│  ✨  │
+├──────┤
+│  22  │
+│ 벌칙 │
+│ Red  │
+│  💀  │
+│  !   │
+├──────┤
+│  23  │
+│ 이동 │
+│White │
+│  ➡️  │
+
+
+SPEECH BUBBLE SUMMARY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SHOW BUBBLES (12 total):
+✅ Mission tiles (8): Positions 1, 2, 5, 8, 11, 14, 17, 20 → Green ?
+✅ Penalty tiles (4): Positions 4, 10, 16, 22 → Red !
+
+NO BUBBLES (12 total):
+❌ Golden tiles (4): Positions 3, 9, 15, 21
+❌ Move tiles (4): Positions 7, 13, 19, 23
+❌ Special tiles (4): Positions 0, 6, 12, 18
+
+
+COLOR CODES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🟢 #60D043 - Mission (미션)
+🟡 #FDF251 - Golden (황금카드)
+🔴 #EA3323 - Penalty (벌칙)
+⚪ #FFFFFF - Move (이동)
+🔵 #2C03F5 - Special (특수)
+🟣 #764ba2 - Standard (몬스터)
+
+
+TOGGLE BUTTON BEHAVIOR:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OFF State:                      ON State:
+┌──────────────────┐           ┌──────────────────┐
+│  💬 Turn On      │           │  💬 Turn Off     │
+└──────────────────┘           └──────────────────┘
+  (Normal color)                 (Green #2ecc71)
+
+When ON:
+- 8 mission tiles get green ? bubbles
+- 4 penalty tiles get red ! bubbles
+- Mission special card gets green ? bubble
+- Penalty special card gets red ! bubble
+- Total: 14 speech bubbles
+
+When OFF:
+- All bubbles removed
+- Clean board view
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

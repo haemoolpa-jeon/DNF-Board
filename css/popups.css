@@ -1,0 +1,1181 @@
+/**
+ * Popups CSS - Pop-up overlays and modal styles
+ */
+
+/* Pop-up Overlay - Centered on game board */
+/* NOTE: Overlay clicks are DISABLED to prevent accidental card closure */
+/* Users must click action buttons (확인, 예/아니오, etc.) to close cards */
+.popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+  /* Overlay clicks do nothing - must use buttons */
+  pointer-events: none;
+}
+
+/* Position overlay relative to board container */
+.board-container {
+  position: relative;
+}
+
+/* Pop-up Content - Responsive size relative to viewport */
+.popup-content {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  width: auto;
+  min-width: auto;
+  max-width: 95vw;
+  min-height: auto;
+  max-height: 90vh;
+  overflow: visible;
+  box-shadow: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Re-enable pointer events for content (buttons, etc.) */
+  pointer-events: auto;
+}
+
+/* Only add scroll for specific popups that need it */
+.popup-content:has(.mission-text),
+.popup-content:has(.penalty-text) {
+  overflow-y: auto;
+}
+
+/* Pop-up Header */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.popup-title {
+  font-size: clamp(1.8rem, 2.5vw, 3rem);
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: transform var(--transition-speed);
+}
+
+.popup-close:hover {
+  transform: scale(1.2);
+  color: var(--error-color);
+}
+
+/* Pop-up Body - Increased for broadcast visibility */
+.popup-body {
+  font-size: 1.6rem;
+  line-height: 1.8;
+  padding: 1rem 2rem;
+  color: var(--text-color);
+  text-align: center;
+}
+
+/* Pop-up Footer - Hidden for card design */
+.popup-footer {
+  display: none;
+}
+
+/* Card Design - DNF Style - Horizontal Layout */
+.card-container {
+  background: linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: 4px solid #3a3a3a;
+  border-radius: 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(1200px, 85vw);
+  height: min(700px, 80vh);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card Header with decorative elements */
+.card-header {
+  background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+  border-bottom: 3px solid #4a4a4a;
+  padding: 1rem 1.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-header::before,
+.card-header::after {
+  content: '🔥';
+  position: absolute;
+  font-size: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.card-header::before {
+  left: 1rem;
+}
+
+.card-header::after {
+  right: 1rem;
+}
+
+.card-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: bold;
+  color: #ff9933;
+  text-shadow: 0 2px 8px rgba(255, 153, 51, 0.5);
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Card Image Area - Rotated Horizontal with Overlay */
+.card-image-container {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #2a2a2a;
+  margin: 0.5rem;
+  border-radius: 8px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  min-height: 400px;
+}
+
+.card-tarot-image {
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  max-width: 200%;
+  object-fit: cover;
+  display: block;
+  transform: rotate(90deg) !important;
+  transform-origin: center center;
+  opacity: 0.5;
+}
+
+/* Apostle Name Overlay */
+.card-apostle-name {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.8));
+  color: #ffd700;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: bold;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  border: 2px solid #ffd700;
+  z-index: 10;
+  letter-spacing: 2px;
+}
+
+/* Status Effect Display */
+.status-effect-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95));
+}
+
+.status-effect-image {
+  width: 95%;
+  height: 95%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.8));
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+/* Silence effect (P4) - Stretch to fill and can overflow */
+.status-effect-image.silence-effect {
+  width: 150%;
+  height: 150%;
+  object-fit: cover;
+  transform: scale(1.5);
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.8));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 30px rgba(255, 0, 0, 1));
+  }
+}
+
+/* Card Body - Description Overlay */
+.card-body {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Card Info Footer */
+.card-footer {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.98) 100%);
+  padding: 1rem 1.5rem;
+  border-top: 2px solid #4a4a4a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.card-info {
+  text-align: right;
+  color: #ffcc66;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  font-weight: bold;
+  line-height: 1.5;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.card-info-label {
+  color: #ff9933;
+  display: block;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  margin-bottom: 0.3rem;
+}
+
+.card-info-detail {
+  color: #ffd700;
+  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+  display: block;
+  margin-top: 0.2rem;
+}
+
+/* Card buttons inside footer */
+.card-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.card-buttons .btn-primary,
+.card-buttons .btn-success,
+.card-buttons .btn-failure {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* Outcome-specific card styling */
+.card-container.outcome-bigwin .card-header {
+  background: linear-gradient(180deg, #ffd700 0%, #ffed4e 100%);
+}
+
+.card-container.outcome-midwin .card-header {
+  background: linear-gradient(180deg, #fa709a 0%, #fee140 100%);
+}
+
+.card-container.outcome-penalty .card-header {
+  background: linear-gradient(180deg, #eb3349 0%, #f45c43 100%);
+}
+
+
+
+/* Mission Pop-up */
+.popup-mission {
+  background: linear-gradient(135deg, #56ccf2 0%, #2f80ed 100%);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mission-icon {
+  font-size: clamp(5rem, 8vw, 10rem);
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.mission-text {
+  font-size: clamp(1.8rem, 2.5vw, 3.2rem);
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+  line-height: 1.4;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Penalty Pop-up */
+.popup-penalty {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.penalty-icon {
+  font-size: clamp(5rem, 8vw, 10rem);
+  margin: 2rem 0;
+  animation: shake 0.5s infinite;
+}
+
+.penalty-text {
+  font-size: clamp(1.8rem, 2.5vw, 3.2rem);
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+  line-height: 1.4;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Move Pop-up */
+.popup-move {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.move-icon {
+  font-size: clamp(5rem, 8vw, 10rem);
+  margin: 2rem 0;
+}
+
+.move-text {
+  font-size: clamp(1.8rem, 2.5vw, 3.2rem);
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+  line-height: 1.4;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Danjin Pot Pop-up */
+.popup-danjin {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  width: min(800px, 70vw);
+  max-width: 800px;
+  min-height: 600px;
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.popup-danjin .popup-title {
+  text-align: center;
+  width: 100%;
+}
+
+.popup-danjin .popup-header {
+  justify-content: center;
+}
+
+.danjin-instruction {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: var(--spacing-md);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.pot-container {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin: 3rem 0;
+  transform: scale(1);
+  flex: 1;
+  align-items: center;
+}
+
+.pot {
+  width: 200px;
+  height: 240px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.pot-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.pot:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.pot-shuffle {
+  animation: potShuffle 2s ease-in-out;
+}
+
+.pot-break {
+  animation: potBreak 0.8s ease-out forwards;
+}
+
+.hammer-animation {
+  animation: hammerStrike 0.6s ease-out;
+}
+
+@keyframes potShuffle {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-30px) rotate(-10deg);
+  }
+  50% {
+    transform: translateX(30px) rotate(10deg);
+  }
+  75% {
+    transform: translateX(-15px) rotate(-5deg);
+  }
+}
+
+@keyframes potBreak {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(-5deg);
+  }
+  100% {
+    transform: scale(0.8) rotate(15deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes hammerStrike {
+  0% {
+    transform: translateY(-50px) rotate(-45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.pot-outcome {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-top: var(--spacing-lg);
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.outcome-icon {
+  font-size: 5rem;
+  margin-bottom: var(--spacing-md);
+  animation: outcomeAppear 0.8s ease-out;
+}
+
+.outcome-text-animate {
+  animation: outcomeAppear 0.8s ease-out 0.2s backwards;
+}
+
+.outcome-bigwin {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+}
+
+.outcome-midwin {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.outcome-penalty {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+}
+
+@keyframes outcomeAppear {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Tile Selector (for Abyss and Golden Card) */
+.tile-selector-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in-out;
+  pointer-events: none; /* Allow clicks to pass through to tiles */
+  border-radius: var(--border-radius);
+}
+
+.tile-selector-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+  text-shadow: 0 0 20px rgba(138, 43, 226, 0.8);
+  pointer-events: auto; /* Re-enable pointer events for text */
+}
+
+.tile-selector-instruction {
+  font-size: 1.2rem;
+  color: #ccc;
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  pointer-events: auto; /* Re-enable pointer events for text */
+}
+
+/* Make tiles selectable during Abyss event */
+.tile-selectable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 1000; /* Above the overlay (999) */
+}
+
+.tile-selectable::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 3px solid rgba(138, 43, 226, 0.6);
+  border-radius: 8px;
+  animation: pulse 1.5s infinite;
+  pointer-events: none;
+}
+
+.tile-selectable:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(138, 43, 226, 0.8);
+  z-index: 1001; /* Even higher on hover */
+}
+
+.tile-selectable:hover::before {
+  border-color: rgba(138, 43, 226, 1);
+  animation: none;
+}
+
+/* Win Screen - Moved to main.css for board-only overlay */
+
+/* Responsive Pop-ups */
+@media (max-width: 1024px) {
+  .popup-content {
+    max-width: 90vw;
+  }
+  
+  .card-container {
+    width: 85vw;
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .popup-content {
+    max-width: 95vw;
+    min-height: 50vh;
+    padding: var(--spacing-lg);
+  }
+  
+  .popup-body {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  
+  .golden-card-image {
+    width: 80%;
+    max-width: 300px;
+  }
+  
+  .pot-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .pot {
+    width: 150px;
+    height: 180px;
+  }
+  
+  .popup-danjin {
+    width: 90vw;
+    min-height: 500px;
+  }
+}
+
+
+/* Dice Fate Input */
+.dice-fate-input {
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.dice-fate-input label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.dice-fate-input-field {
+  width: 80px;
+  padding: var(--spacing-sm);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.dice-fate-input-field:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+}
+
+/* Dice Fate Input Inline (inside card) */
+.dice-fate-input-inline {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  text-align: center;
+  border: 2px solid #FFD700;
+}
+
+.dice-fate-input-inline label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 1),
+    0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.dice-fate-input-inline .dice-fate-input-field {
+  width: 80px;
+  padding: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #FFD700;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dice-fate-input-inline .dice-fate-input-field:focus {
+  outline: none;
+  border-color: #FFA500;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+/* Item Choice Grid */
+.item-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.popup-item-choice {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 2rem;
+  width: min(800px, 70vw);
+  max-width: 800px;
+  color: white;
+}
+
+.popup-item-choice .popup-title {
+  color: white;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.popup-item-choice .popup-body {
+  color: white;
+}
+
+.popup-item-choice .popup-body p {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.item-choice-btn {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 80px;
+}
+
+.item-choice-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.item-choice-btn:active {
+  transform: translateY(0);
+}
+
+.item-choice-btn:disabled {
+  background: #666;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+/* New Card Design - Full Card Display */
+.card-container-new {
+  position: relative;
+  width: min(1000px, 85vw);
+  height: min(700px, 80vh);
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Responsive scaling for small screens */
+@media (max-height: 700px) {
+  .card-container-new {
+    height: 90vh;
+    width: 85vw;
+  }
+}
+
+@media (max-height: 600px) {
+  .card-container-new {
+    height: 95vh;
+    width: 80vw;
+  }
+}
+
+/* Card Type Header */
+.card-type-header {
+  background: linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: 4px solid;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.9),
+    0 0 10px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  margin-bottom: -4px;
+  z-index: 10;
+}
+
+@media (max-height: 700px) {
+  .card-type-header {
+    font-size: 1.4rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+@media (max-height: 600px) {
+  .card-type-header {
+    font-size: 1.3rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+.card-full-display {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  min-height: 550px;
+}
+
+@media (max-height: 700px) {
+  .card-full-display {
+    max-height: calc(90vh - 60px);
+  }
+}
+
+@media (max-height: 600px) {
+  .card-full-display {
+    max-height: calc(95vh - 60px);
+  }
+}
+
+.card-image-dimmed {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-image-dimmed::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-image-dimmed .card-full-image,
+.card-full-image {
+  width: auto !important;
+  height: 140% !important;
+  max-width: none !important;
+  display: block !important;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  object-fit: contain !important;
+  transform: rotate(90deg) !important;
+  transform-origin: center center !important;
+  opacity: 0.5 !important;
+}
+
+/* G12, G13, G14 - Show in original orientation (0 degrees) */
+.card-full-image.rotate-left-90 {
+  transform: rotate(0deg) !important;
+}
+
+/* Center overlay section - for card description */
+.card-center-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  text-align: center;
+  z-index: 20;
+  padding: var(--spacing-md);
+}
+
+/* Bottom overlay section - for card name and number */
+.card-bottom-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 70%, transparent 100%);
+  padding: var(--spacing-lg);
+  z-index: 20;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--spacing-md);
+}
+
+.card-name-label {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #FFA500;
+  text-shadow: 
+    3px 3px 6px rgba(0, 0, 0, 1),
+    0 0 12px rgba(0, 0, 0, 0.9),
+    0 0 20px rgba(0, 0, 0, 0.7);
+  text-align: right;
+  letter-spacing: 0.5px;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-description-text {
+  font-family: 'SCDream6', sans-serif;
+  font-size: 2.8rem;
+  line-height: 1.8;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 
+    3px 3px 6px rgba(0, 0, 0, 1),
+    0 0 12px rgba(0, 0, 0, 0.9),
+    0 0 20px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* Responsive font sizes for small screens */
+@media (max-height: 700px) {
+  .card-description-text {
+    font-family: 'SCDream6', sans-serif;
+    font-size: 2.2rem;
+    line-height: 1.6;
+  }
+  .card-name-label {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .card-description-text {
+    font-family: 'SCDream6', sans-serif;
+    font-size: 2rem;
+    line-height: 1.5;
+  }
+  .card-name-label {
+    font-size: 1.2rem;
+  }
+}
+
+.card-number-label {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 1),
+    0 0 8px rgba(0, 0, 0, 0.9);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.card-number-label::before {
+  content: '🏆';
+  font-size: 1.4rem;
+}
+
+@media (max-height: 700px) {
+  .card-number-label {
+    font-size: 1rem;
+  }
+  .card-number-label::before {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .card-number-label {
+    font-size: 0.95rem;
+  }
+  .card-number-label::before {
+    font-size: 1rem;
+  }
+}
+
+.card-buttons-bottom {
+  margin-top: var(--spacing-md);
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.btn-confirm {
+  min-width: 250px;
+  padding: 1rem 2rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #4169E1 0%, #1E3A8A 100%);
+  color: white;
+  border: 2px solid #FFD700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.btn-confirm:hover {
+  background: linear-gradient(135deg, #5179F1 0%, #2E4A9A 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(65, 105, 225, 0.5);
+}
+
+.btn-confirm:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card-container {
+    width: 90vw;
+    height: auto;
+    max-height: 90vh;
+  }
+  
+  .card-image-container {
+    height: 400px;
+  }
+  
+  .card-tarot-image {
+    transform: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .card-body {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+  }
+  
+  .card-description-text {
+    font-family: 'SCDream6', sans-serif;
+    font-size: 2rem;
+    line-height: 1.6;
+  }
+  
+  .card-bottom-info {
+    bottom: 10px;
+    padding: 0 var(--spacing-md);
+  }
+  
+  .card-name-label,
+  .card-number-label {
+    font-size: 0.85rem;
+  }
+  
+  .btn-confirm {
+    min-width: 150px;
+    font-size: 1rem;
+  }
+}
+
+
+/* Custom Dialog (replaces browser alert/confirm) */
+.custom-dialog {
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.dialog-message {
+  font-size: 1.3rem;
+  color: #fff;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.dialog-buttons button {
+  flex: 1;
+  min-width: 120px;
+}

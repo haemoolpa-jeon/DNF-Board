@@ -1,0 +1,187 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         TEST MODE VISUAL GUIDE                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+LOCATION: Admin Controls Panel (Right Side)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌────────────────────────────┐
+│  Admin Controls            │
+├────────────────────────────┤
+│  Current Turn              │
+│  Dice Roll                 │
+│  Lap Adjustment            │
+│  Game Controls             │
+│  Audio                     │
+│  Speech Bubbles            │
+│                            │
+│  ┌──────────────────────┐  │
+│  │  🧪 Test Mode        │  │  ← NEW!
+│  │  [Show Test Panel]   │  │  ← Click here
+│  └──────────────────────┘  │
+└────────────────────────────┘
+
+
+EXPANDED TEST PANEL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌────────────────────────────┐
+│  🧪 Test Mode              │
+│  [Hide Test Panel]         │  ← Click to collapse
+│                            │
+│  ┌──────────────────────┐  │
+│  │ Regular Tiles        │  │
+│  │ [❓ Mission]         │  │
+│  │ [✨ Golden Card]     │  │
+│  │ [💀 Penalty]         │  │
+│  │ [➡️ Move Forward]    │  │
+│  │ [⬅️ Move Backward]   │  │
+│  └──────────────────────┘  │
+│                            │
+│  ┌──────────────────────┐  │
+│  │ Special Corner Tiles │  │
+│  │ [🏺 Danjin Pot]      │  │
+│  │ [🌀 Abyss]           │  │
+│  │ [⏪ Reset]            │  │
+│  │ [🍀 Luck]            │  │
+│  └──────────────────────┘  │
+│                            │
+│  ┌──────────────────────┐  │
+│  │ Golden Card Rewards  │  │
+│  │ [🎯 Move to Tile]    │  │
+│  │ [🎲 Bonus Dice]      │  │
+│  │ [🛡️ Penalty Immunity]│  │
+│  │ [⬅️ Opponent Back]   │  │
+│  └──────────────────────┘  │
+│                            │
+│  ┌──────────────────────┐  │
+│  │ Penalties            │  │
+│  │ [⏭️ Skip Turn]       │  │
+│  │ [🎲 Random Penalty]  │  │
+│  └──────────────────────┘  │
+│                            │
+│  ┌──────────────────────┐  │
+│  │ Player Controls      │  │
+│  │ [📍 Teleport]        │  │
+│  │ [🔄 Switch Player]   │  │
+│  │ [➕ Add Lap]         │  │
+│  └──────────────────────┘  │
+│                            │
+│  ┌──────────────────────┐  │
+│  │ Visual Effects       │  │
+│  │ [🌀 Abyss Vortex]    │  │
+│  │ [🔵 Reset Vortex]    │  │
+│  │ [🔴 Red Flash]       │  │
+│  │ [🟡 Gold Flash]      │  │
+│  └──────────────────────┘  │
+└────────────────────────────┘
+
+
+USAGE EXAMPLE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Click [🌀 Abyss]
+   ↓
+2. Purple vortex animation plays on board
+   ↓
+3. Overlay appears: "🌀 어비스! 이동할 타일을 선택하세요 🌀"
+   ↓
+4. Click any tile on the board
+   ↓
+5. Player teleports to that tile
+   ↓
+6. Destination tile event triggers
+
+
+VISUAL COMPARISON:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Abyss Test:                     Golden Move Test:
+┌─────────────────────┐        ┌─────────────────────┐
+│  🌀 어비스!         │        │  ✨ 황금 카드!      │
+│  이동할 타일을      │        │  이동할 타일을      │
+│  선택하세요 🌀      │        │  선택하세요 ✨      │
+│                     │        │                     │
+│  (Purple text)      │        │  (Yellow text)      │
+└─────────────────────┘        └─────────────────────┘
+
+
+BUTTON HOVER EFFECT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Normal:                         Hover:
+┌──────────────────────┐       ┌──────────────────────┐
+│ [❓ Mission]         │       │   [❓ Mission] →     │
+└──────────────────────┘       └──────────────────────┘
+  (Purple background)             (Brighter purple)
+                                  (Slides right)
+
+
+QUICK REFERENCE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Most Used Tests:
+┌────────────────────────────────────────────────────────┐
+│ ❓ Mission          → Test mission success/failure     │
+│ ✨ Golden Card      → Test random golden reward        │
+│ 💀 Penalty          → Test random penalty              │
+│ 🌀 Abyss            → Test tile selection (purple)     │
+│ 🎯 Move to Tile     → Test tile selection (yellow)     │
+│ ⏭️ Skip Turn        → Test skip turn penalty           │
+│ 📍 Teleport         → Quick position change            │
+│ 🔄 Switch Player    → Change current player            │
+└────────────────────────────────────────────────────────┘
+
+
+TESTING WORKFLOW:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Test Visual Effects
+  [🌀 Abyss Vortex]
+  [🔵 Reset Vortex]
+  [🔴 Red Flash]
+  [🟡 Gold Flash]
+  ↓
+Step 2: Test Regular Tiles
+  [❓ Mission]
+  [✨ Golden Card]
+  [💀 Penalty]
+  ↓
+Step 3: Test Special Tiles
+  [🏺 Danjin Pot]
+  [🌀 Abyss]
+  [⏪ Reset]
+  [🍀 Luck]
+  ↓
+Step 4: Test Golden Rewards
+  [🎯 Move to Tile]
+  [🎲 Bonus Dice]
+  [🛡️ Penalty Immunity]
+  ↓
+Step 5: Test Penalties
+  [⏭️ Skip Turn]
+  [🎲 Random Penalty]
+
+
+CONSOLE OUTPUT EXAMPLE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+> 🧪 Running test: mission for Player 1
+> 🎯 TRIGGER EVENT: Player 1, Tile Type: mission, Position: undefined
+> Mission event triggered
+> Player chose: success
+> ✅ Mission completed successfully
+
+
+BENEFITS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ No need to play through entire game
+✅ Test any feature instantly
+✅ Quick debugging
+✅ Visual verification
+✅ Game state manipulation
+✅ Perfect for demos
+✅ Easy QA testing
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

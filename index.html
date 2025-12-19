@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dungeon Fighter Board Game - A web-based board game for streaming">
+    <meta name="author" content="Dungeon Fighter Board Game">
+    <title>Dungeon Fighter Board Game</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css?v=1763339092">
+    <link rel="stylesheet" href="css/board.css?v=1763339092">
+    <link rel="stylesheet" href="css/animations.css?v=1763339092">
+    <link rel="stylesheet" href="css/popups.css?v=1763339092">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <h1>로딩 중...</h1>
+            <div class="loading-bar">
+                <div id="loading-progress" class="loading-progress"></div>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div id="game-container" class="game-container" style="display: none;">
+            <!-- Game Board -->
+            <main class="board-container">
+                <!-- Special Cards Row - COMMENTED OUT -->
+                <!-- 
+                <div class="special-cards-row">
+                    <div class="special-card special-card-mission" data-card-type="mission">
+                        <div class="special-card-label">미션 칸</div>
+                        <div class="special-card-icon">❓</div>
+                    </div>
+                    <div class="special-card special-card-golden" data-card-type="golden">
+                        <div class="special-card-label">황금카드 칸</div>
+                        <div class="special-card-icon">✨</div>
+                    </div>
+                    <div class="special-card special-card-penalty" data-card-type="penalty">
+                        <div class="special-card-label">벌칙 칸</div>
+                        <div class="special-card-icon">💀</div>
+                    </div>
+                    <div class="special-card special-card-move" data-card-type="move">
+                        <div class="special-card-label">이동 칸</div>
+                        <div class="special-card-icon">➡️</div>
+                    </div>
+                    <div class="special-card special-card-luck" data-card-type="luck">
+                        <div class="special-card-label">특수 칸(로사리)</div>
+                        <div class="special-card-icon">🍀</div>
+                    </div>
+                </div>
+                -->
+                
+                <div class="board-wrapper">
+                    <div id="game-board" class="game-board">
+                        <!-- Tiles rendered here by JS -->
+                    </div>
+                    
+                    <!-- Center Logo -->
+                    <img src="assets/images/background_logo_kr.png" alt="Logo" class="board-center-logo" id="board-logo">
+                    
+                    <!-- Win Screen (Over Board Only) -->
+                    <div id="win-screen" class="win-screen" style="display: none;">
+                        <div class="win-content">
+                            <h1 class="win-title">모든 경품이 누적 완료되었습니다</h1>
+                            <p id="winner-text" class="winner-text">곧 추첨이 진행되니 잠시만 기다려주세요</p>
+                            
+                            <div id="fireworks-container" class="fireworks-container"></div>
+                        </div>
+                        
+                        <!-- Prize List (directly under win-screen for proper scattering) -->
+                        <div id="prize-list-container" class="prize-list-container">
+                            <h2 class="prize-list-title">🎁 최종 경품 목록</h2>
+                            <div id="prize-list" class="prize-list"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pop-up Overlay (Centered on Board) -->
+                <div id="popup-overlay" class="popup-overlay" style="display: none;">
+                    <div id="popup-content" class="popup-content"></div>
+                </div>
+            </main>
+
+            <!-- Right Side Panel Group -->
+            <div class="right-panel-group">
+                <!-- Shared Inventory Panel -->
+                <aside class="inventory-panel">
+                    <h2>경품 누적 🎁</h2>
+                    
+                    <!-- Inventory Display -->
+                    <div class="shared-inventory-section">
+                        <div id="shared-inventory" class="shared-inventory">
+                            <div class="inventory-empty">누적된 경품이 없습니다</div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Management Controls -->
+                    <div class="inventory-manager-section">
+                        <h4>🎁 경품 관리</h4>
+                        <div class="inventory-manager-direct">
+                            <div class="inventory-item-row" data-item="세라핌 넨드로이드" data-max="3">
+                                <span class="item-name">세라핌 넨드로이드</span>
+                                <div class="item-controls">
+                                    <button class="btn-item-minus">−</button>
+                                    <span class="item-count">0</span>
+                                    <button class="btn-item-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="inventory-item-row" data-item="스노우메이지 쿠션" data-max="3">
+                                <span class="item-name">스노우메이지 쿠션</span>
+                                <div class="item-controls">
+                                    <button class="btn-item-minus">−</button>
+                                    <span class="item-count">0</span>
+                                    <button class="btn-item-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="inventory-item-row" data-item="랜덤 스트레스볼" data-max="20">
+                                <span class="item-name">랜덤 스트레스볼</span>
+                                <div class="item-controls">
+                                    <button class="btn-item-minus">−</button>
+                                    <span class="item-count">0</span>
+                                    <button class="btn-item-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="inventory-item-row" data-item="스노우메이지 장패드-레드" data-max="4">
+                                <span class="item-name">스노우메이지 장패드-레드</span>
+                                <div class="item-controls">
+                                    <button class="btn-item-minus">−</button>
+                                    <span class="item-count">0</span>
+                                    <button class="btn-item-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="inventory-item-row" data-item="스노우메이지 장패드-윈터" data-max="10">
+                                <span class="item-name">스노우메이지 장패드-윈터</span>
+                                <div class="item-controls">
+                                    <button class="btn-item-minus">−</button>
+                                    <span class="item-count">0</span>
+                                    <button class="btn-item-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="inventory-item-row" data-item="블루호크 해적단 담요 By SSS" data-max="4">
+                                <span class="item-name">블루호크 해적단 담요 By SSS</span>
+                                <div class="item-controls">
+                                    <button class="btn-item-minus">−</button>
+                                    <span class="item-count">0</span>
+                                    <button class="btn-item-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="inventory-item-row" data-item="랜덤 파핑파핑 지비츠&볼펜" data-max="30">
+                                <span class="item-name">랜덤 파핑파핑 지비츠&볼펜</span>
+                                <div class="item-controls">
+                                    <button class="btn-item-minus">−</button>
+                                    <span class="item-count">0</span>
+                                    <button class="btn-item-plus">+</button>
+                                </div>
+                            </div>
+                            <button id="inventory-clear-btn" class="btn-danger btn-clear-inventory">🗑️ 전체 삭제</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Admin Controls Panel -->
+                <aside class="admin-panel">
+                <h3>관리자 컨트롤</h3>
+                
+                <!-- Player Info Section -->
+                <div class="admin-section">
+                    <h4>플레이어 정보</h4>
+                    <div class="admin-player-info">
+                        <div class="admin-player-row">
+                            <input type="text" id="player1-name-input" class="player-name-input" value="Player 1" maxlength="20" placeholder="플레이어 1 이름">
+                            <span id="admin-p1-lap" class="admin-player-value">Lap 1/3</span>
+                        </div>
+                        <div class="admin-player-row">
+                            <input type="text" id="player2-name-input" class="player-name-input" value="Player 2" maxlength="20" placeholder="플레이어 2 이름">
+                            <span id="admin-p2-lap" class="admin-player-value">Lap 1/3</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Current Turn Indicator -->
+                <div class="admin-section turn-indicator-section">
+                    <h4>현재 턴</h4>
+                    <div id="admin-turn-display" class="admin-turn-display">
+                        <span class="turn-player-name">Player 1</span>
+                    </div>
+                </div>
+
+                <!-- Admin Notifications -->
+                <div class="admin-section">
+                    <h4>📢 알림</h4>
+                    <div id="admin-notifications" class="admin-notifications">
+                        <div class="notification-placeholder">게임 알림이 여기에 표시됩니다</div>
+                    </div>
+                </div>
+
+                <!-- Admin Confirmation Dialog -->
+                <div id="admin-confirm-dialog" class="admin-confirm-dialog" style="display: none;">
+                    <div class="admin-confirm-content">
+                        <div class="admin-confirm-icon">❓</div>
+                        <div class="admin-confirm-message" id="admin-confirm-message">확인하시겠습니까?</div>
+                        <div class="admin-confirm-buttons">
+                            <button id="admin-confirm-yes" class="btn-confirm-yes">예</button>
+                            <button id="admin-confirm-no" class="btn-confirm-no">아니오</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dice Input -->
+                <div class="admin-section">
+                    <h4>주사위 굴리기</h4>
+                    <div class="dice-input-container">
+                        <input type="number" id="dice-input" min="1" max="6" placeholder="1-6">
+                        <button id="dice-submit" class="btn-primary">굴리기</button>
+                    </div>
+                    <div id="error-message" class="error-message"></div>
+                </div>
+
+                <!-- Max Laps Setting -->
+                <div class="admin-section">
+                    <h4>🏁 최대 Lap 설정</h4>
+                    <div class="max-lap-controls">
+                        <span class="max-lap-label">승리 조건:</span>
+                        <button id="max-lap-minus" class="btn-lap" title="최대 Lap 감소">−</button>
+                        <input type="number" id="max-lap-input" class="lap-input" min="1" max="10" value="3">
+                        <button id="max-lap-plus" class="btn-lap" title="최대 Lap 증가">+</button>
+                        <span class="max-lap-suffix">Lap</span>
+                    </div>
+                </div>
+
+                <!-- Lap Controls -->
+                <div class="admin-section">
+                    <h4>Lap 조정</h4>
+                    <div class="lap-controls">
+                        <div class="lap-control-row">
+                            <span class="lap-control-label">플레이어 1:</span>
+                            <button id="p1-lap-minus" class="btn-lap" title="Lap 감소">−</button>
+                            <input type="number" id="p1-lap-input" class="lap-input" min="1" max="3" value="1">
+                            <button id="p1-lap-plus" class="btn-lap" title="Lap 증가">+</button>
+                        </div>
+                        <div class="lap-control-row">
+                            <span class="lap-control-label">플레이어 2:</span>
+                            <button id="p2-lap-minus" class="btn-lap" title="Lap 감소">−</button>
+                            <input type="number" id="p2-lap-input" class="lap-input" min="1" max="3" value="1">
+                            <button id="p2-lap-plus" class="btn-lap" title="Lap 증가">+</button>
+                        </div>
+                        <button id="lap-apply-button" class="btn-primary lap-apply-btn">적용</button>
+                    </div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="admin-section">
+                    <h4>게임 컨트롤</h4>
+                    <div class="admin-buttons">
+                        <button id="undo-button" class="btn-secondary" title="이전 이동 취소">↶ 되돌리기</button>
+                        <button id="reset-button" class="btn-warning" title="게임 초기화">⟲ 초기화</button>
+                        <button id="complete-game-button" class="btn-success" title="게임 완료">🎉 게임 완료</button>
+                    </div>
+                </div>
+
+                <!-- Audio Controls -->
+                <div class="admin-section">
+                    <h4>오디오</h4>
+                    <div class="audio-controls">
+                        <button id="mute-toggle" class="btn-icon" title="음소거/음소거 해제">🔊</button>
+                        <input type="range" id="volume-slider" min="0" max="100" value="70" title="볼륨">
+                    </div>
+                </div>
+
+                <!-- Speech Bubbles Toggle -->
+                <div class="admin-section">
+                    <h4>말풍선</h4>
+                    <div class="admin-buttons">
+                        <button id="toggle-notifications" class="btn-secondary" data-state="off" title="말풍선 표시 토글">
+                            💬 켜기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Center Logo Language Toggle -->
+                <div class="admin-section">
+                    <h4>🌐 중앙 로고</h4>
+                    <div class="logo-language-toggle">
+                        <button id="logo-kr" class="btn-secondary active" data-lang="kr">
+                            🇰🇷 한국어
+                        </button>
+                        <button id="logo-en" class="btn-secondary" data-lang="en">
+                            🇺🇸 영어
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Font Size -->
+                <div class="admin-section">
+                    <h4>📝 카드 글자 크기</h4>
+                    <div class="font-size-controls">
+                        <button id="font-size-minus" class="btn-secondary" title="글자 크기 감소">−</button>
+                        <span id="font-size-display" class="font-size-display">2.8</span>
+                        <button id="font-size-plus" class="btn-secondary" title="글자 크기 증가">+</button>
+                        <button id="font-size-reset" class="btn-secondary" title="기본값으로 재설정">↺</button>
+                    </div>
+                </div>
+
+                <!-- Card Deck Status -->
+                <div class="admin-section">
+                    <h4>🎴 카드 덱 상태</h4>
+                    <div class="deck-status">
+                        <div class="deck-info">
+                            <h5>황금</h5>
+                            <div id="golden-deck-count" class="deck-count">31</div>
+                        </div>
+                        <div class="deck-info">
+                            <h5>미션</h5>
+                            <div id="mission-deck-count" class="deck-count">42</div>
+                        </div>
+                        <div class="deck-info">
+                            <h5>벌칙</h5>
+                            <div id="penalty-deck-count" class="deck-count">28</div>
+                        </div>
+                    </div>
+                    <div class="deck-actions">
+                        <button id="reshuffle-golden" class="btn-secondary">🔄 황금 섞기</button>
+                        <button id="reshuffle-mission" class="btn-secondary">🔄 미션 섞기</button>
+                        <button id="reshuffle-penalty" class="btn-secondary">🔄 벌칙 섞기</button>
+                    </div>
+                </div>
+            </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/BoardCustomization.js"></script>
+    <script src="js/NotificationManager.js"></script>
+    <script src="js/CardDeckManager.js"></script>
+    <script src="js/InventoryManager.js"></script>
+    <script src="js/AdminInventoryManager.js"></script>
+    <script src="js/LogoManager.js"></script>
+    <script src="js/GameStateManager.js"></script>
+    <script src="js/BoardManager.js"></script>
+    <script src="js/MovementController.js"></script>
+    <script src="js/EventHandler.js"></script>
+    <script src="js/UIManager.js"></script>
+    <script src="js/AudioManager.js"></script>
+    <script src="js/AnimationController.js"></script>
+    <script src="js/TestManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

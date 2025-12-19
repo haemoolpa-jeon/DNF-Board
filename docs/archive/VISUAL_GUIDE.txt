@@ -1,0 +1,116 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    NOTIFICATION INDICATORS VISUAL GUIDE                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+STEP 1: Open index.html in your browser
+STEP 2: Look for the Admin Controls panel on the RIGHT side
+STEP 3: Scroll down to find "Notification Demo" section
+STEP 4: Click "🔔 Show Demo" button
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │  SPECIAL CARDS ROW (Top of board)                                    │  │
+│  │                                                                       │  │
+│  │   ┌─────┐  ┌─────┐  ┌─────┐  ┌─────┐  ┌─────┐                      │  │
+│  │   │ ?   │  │ !   │  │ !   │  │ ?   │  │ ?   │  ← Notifications     │  │
+│  │   │ 미션 │  │황금  │  │벌칙 │  │이동 │  │특수 │     appear here!     │  │
+│  │   │ 칸  │  │카드 │  │ 칸  │  │ 칸  │  │ 칸  │                      │  │
+│  │   └─────┘  └─────┘  └─────┘  └─────┘  └─────┘                      │  │
+│  │                                                                       │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │  GAME BOARD                                                           │  │
+│  │                                                                       │  │
+│  │   ┌──┬──┬──┬──┬──┬──┬──┐                                            │  │
+│  │   │! │  │  │  │  │  │? │  ← Tiles with notifications               │  │
+│  │   ├──┼──┼──┼──┼──┼──┼──┤                                            │  │
+│  │   │  │           │  │                                                │  │
+│  │   ├──┤  LOGO     ├──┤                                                │  │
+│  │   │  │  CENTER   │  │                                                │  │
+│  │   ├──┤           ├──┤                                                │  │
+│  │   │  │           │  │                                                │  │
+│  │   ├──┼──┼──┼──┼──┼──┼──┤                                            │  │
+│  │   │  │  │! │  │  │? │  │  ← More notifications                     │  │
+│  │   └──┴──┴──┴──┴──┴──┴──┘                                            │  │
+│  │                                                                       │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+RIGHT SIDE PANEL (Admin Controls):
+┌────────────────────────────┐
+│  Admin Controls            │
+├────────────────────────────┤
+│  Current Turn              │
+│  ┌──────────────────────┐  │
+│  │  Player 1            │  │
+│  └──────────────────────┘  │
+├────────────────────────────┤
+│  Dice Roll                 │
+│  [____] [Roll]             │
+├────────────────────────────┤
+│  Lap Adjustment            │
+│  Player 1: [-] 1 [+]       │
+│  Player 2: [-] 1 [+]       │
+├────────────────────────────┤
+│  Game Controls             │
+│  [↶ Undo] [⟲ Reset]       │
+├────────────────────────────┤
+│  Audio                     │
+│  [🔊] [────────]           │
+├────────────────────────────┤
+│  Notification Demo         │  ← LOOK HERE!
+│  ┌──────────────────────┐  │
+│  │ 🔔 Show Demo         │  │  ← CLICK THIS!
+│  └──────────────────────┘  │
+│  ┌──────────────────────┐  │
+│  │ ✖ Clear All          │  │  ← Or this to clear
+│  └──────────────────────┘  │
+└────────────────────────────┘
+
+
+WHAT YOU'LL SEE AFTER CLICKING "Show Demo":
+
+Notification Indicator Close-up:
+┌─────────────┐
+│         ⭕  │  ← Small red or green circle
+│    CARD     │     with ! or ? inside
+│             │     in top-right corner
+│             │
+└─────────────┘
+
+Red Badge (!)          Green Badge (?)
+    ⭕                     ⭕
+   ( ! )                 ( ? )
+  Red bg               Green bg
+  White !              Black ?
+
+
+LEGEND:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⭕ Red (!)   = Exclamation mark - Alerts, warnings, important events
+⭕ Green (?) = Question mark - Hints, help, optional actions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+BROWSER CONSOLE TESTING (Press F12):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Type these commands in the console:
+
+// Add notification to tile 0
+NotificationManager.addTileNotification(0, 'exclamation');
+
+// Add notification to golden card
+NotificationManager.addSpecialCardNotification('golden', 'exclamation');
+
+// Clear all
+NotificationManager.clearAllNotifications();
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

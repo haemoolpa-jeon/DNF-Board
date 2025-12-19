@@ -1,0 +1,458 @@
+/**
+ * Board CSS - Game board and tile styles
+ */
+
+/* Board Wrapper - Contains board and logo */
+.board-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Game Board */
+.game-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 12px;
+  width: min(calc(100vh - 40px), calc(100vw - 340px));
+  height: min(calc(100vh - 40px), calc(100vw - 340px));
+  padding: 12px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  overflow: visible;
+  --board-background-image: url('../assets/images/Background.jpg');
+}
+
+/* Background Image Layer */
+.game-board::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--board-background-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: var(--border-radius);
+  z-index: 0;
+}
+
+/* Dark Overlay Layer (Adjustable) */
+.game-board::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, var(--board-overlay-opacity, 0.7));
+  border-radius: var(--border-radius);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Center Logo - Positioned in center of board */
+.board-center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 35%;
+  max-height: 35%;
+  width: auto;
+  height: auto;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 1;
+  display: block !important;
+  visibility: visible !important;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+}
+
+/* Empty cells in the middle */
+.tile-empty {
+  background-color: transparent;
+  border: none;
+  z-index: 0;
+  position: relative;
+}
+
+/* 
+ * Z-Index Layering (bottom to top):
+ * 0: Empty cells
+ * 1: Board overlay, Tile background
+ * 2: Board center logo
+ * 3: Tiles
+ * 4: Tile characters
+ * 10: Tile position labels, Tile hover state
+ * 15: Player pieces
+ */
+
+/* Tile Base Styles */
+.tile {
+  position: relative;
+  background-color: rgba(20, 20, 30, 0.9);
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: visible;
+  z-index: 3;
+}
+
+.tile:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+/* Tile Background Layer */
+.tile-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  opacity: 0.6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Dark overlay on background to make character more visible */
+.tile-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Tile Character Layer */
+.tile-character {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 70%;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  /* Debug: uncomment to see character layer bounds */
+  /* background: rgba(255, 0, 0, 0.2); */
+}
+
+.tile-character img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8)) 
+          drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+  position: relative;
+  z-index: 4;
+  display: block;
+}
+
+.tile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.tile-position {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 10;
+  color: white;
+}
+
+/* Move Tile Arrow Indicator */
+.tile-move-arrow {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 20px rgba(255, 255, 255, 0.7),
+    2px 2px 6px rgba(0, 0, 0, 0.9);
+  z-index: 15;
+  pointer-events: none;
+  animation: arrowPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+}
+
+@keyframes arrowPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+/* Tile Type Styles - Matching Reference Image Colors */
+.tile-standard {
+  border-color: #667eea !important;
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.7);
+}
+
+.tile-golden {
+  border-color: #FDF251 !important;
+  box-shadow: 0 0 20px rgba(253, 242, 81, 0.8);
+}
+
+.tile-mission {
+  border-color: #60D043 !important;
+  box-shadow: 0 0 20px rgba(96, 208, 67, 0.7);
+}
+
+.tile-penalty {
+  border-color: #EA3323 !important;
+  box-shadow: 0 0 20px rgba(234, 51, 35, 0.7);
+}
+
+.tile-move {
+  border-color: #FFFFFF !important;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+/* Special Corner Tiles (특수) - All Blue */
+.tile-danjin {
+  border-color: #2C03F5 !important;
+  box-shadow: 0 0 25px rgba(44, 3, 245, 0.8);
+}
+
+.tile-abyss {
+  border-color: #2C03F5 !important;
+  box-shadow: 0 0 25px rgba(44, 3, 245, 0.8);
+}
+
+.tile-diceFate {
+  border-color: #2C03F5 !important;
+  box-shadow: 0 0 25px rgba(44, 3, 245, 0.8);
+}
+
+.tile-reset {
+  border-color: #2C03F5 !important;
+  box-shadow: 0 0 25px rgba(44, 3, 245, 0.8);
+}
+
+.tile-luck {
+  border-color: #2C03F5 !important;
+  box-shadow: 0 0 25px rgba(44, 3, 245, 0.8);
+}
+
+/* Tile Highlight */
+.tile-highlighted {
+  border-color: var(--warning-color);
+  box-shadow: 0 0 20px var(--warning-color);
+  animation: tileGlow 1s infinite;
+}
+
+.tile-selectable {
+  cursor: pointer;
+  border-color: var(--success-color);
+}
+
+.tile-selectable:hover {
+  border-color: var(--warning-color);
+  box-shadow: 0 0 15px var(--warning-color);
+}
+
+/* Player Pieces Container */
+.player-pieces-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 4px;
+  z-index: 15;
+  pointer-events: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 80%;
+}
+
+.player-piece {
+  width: 64px;  /* 2x size: 32px → 64px */
+  height: 64px; /* 2x size: 32px → 64px */
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  transition: all 0.4s ease;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Fallback colors when no photo is loaded */
+.player-piece-1 {
+  background-color: #FF6B6B;
+}
+
+.player-piece-2 {
+  background-color: #4ECDC4;
+}
+
+/* When photo is loaded, remove border and background */
+.player-piece.has-photo {
+  border: none;  /* Remove border */
+  background-color: transparent;  /* Remove background color */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);  /* Subtle shadow for depth */
+}
+
+/* Remove the overlay when photo is loaded */
+.player-piece.has-photo::after {
+  display: none;  /* No overlay needed */
+}
+
+/* Player piece active state */
+.player-piece.active {
+  animation: pulse 1s infinite;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);  /* Golden glow for active player */
+}
+
+/* Active state for pieces with photos - add a ring */
+.player-piece.active.has-photo {
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Tile Icons */
+.tile-icon {
+  font-size: 2rem;
+  z-index: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Animations */
+@keyframes tileGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--warning-color);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--warning-color);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive Board */
+@media (max-width: 1024px) {
+  .game-board {
+    width: min(70vh, 70vw);
+    height: min(70vh, 70vw);
+  }
+  
+  .board-center-logo {
+    max-width: 35%;
+    max-height: 35%;
+  }
+  
+  .player-piece {
+    width: 40px;  /* 2x size: 20px → 40px */
+    height: 40px; /* 2x size: 20px → 40px */
+  }
+  
+  .tile::after {
+    font-size: 2rem;
+  }
+  
+  .tile-danjin::after,
+  .tile-abyss::after,
+  .tile-reset::after,
+  .tile-luck::after {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-board {
+    width: min(90vw, 90vh);
+    height: min(90vw, 90vh);
+  }
+  
+  .board-center-logo {
+    max-width: 30%;
+    max-height: 30%;
+  }
+  
+  .player-piece {
+    width: 32px;  /* 2x size: 16px → 32px */
+    height: 32px; /* 2x size: 16px → 32px */
+    border-width: 2px;
+  }
+  
+  .tile::after {
+    font-size: 1.5rem;
+  }
+  
+  .tile-danjin::after,
+  .tile-abyss::after,
+  .tile-reset::after,
+  .tile-luck::after {
+    font-size: 2rem;
+  }
+  
+  .tile-position {
+    font-size: 0.6rem;
+  }
+}
